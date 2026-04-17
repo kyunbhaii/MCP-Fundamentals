@@ -2,7 +2,7 @@
 
 Welcome to my MCP learning monorepo! This workspace is dedicated to building, testing, and exploring the [Model Context Protocol](https://modelcontextprotocol.io).
 
-## 📂 Project Structure
+## Project Structure
 
 This repository uses a **Monorepo** design so that all servers, clients, and experiments can share the same dependencies (`pyproject.toml` and `uv.lock`), virtual environment (`.venv`), and Git history.
 
@@ -12,7 +12,7 @@ This repository uses a **Monorepo** design so that all servers, clients, and exp
 * ***(Future Clients/Servers)***
   * New tools like LangChain UI clients or additional MCP servers can be added as adjacent folders.
 
-## 🚀 Quick Commands
+## Quick Commands
 
 This repo includes a root `Makefile` to quickly spin up instances:
 
@@ -20,7 +20,7 @@ This repo includes a root `Makefile` to quickly spin up instances:
 * **`make dev-remote` / `dev-main`**: Runs the local FastMCP Inspector proxy to quickly test tools over `stdio`.
 * **`make inspector`**: Launches the official global MCP Inspector web application.
 
-## 🛠️ Environment Setup
+## Environment Setup
 
 This project uses `uv` for blistering fast Python dependency management.
 
@@ -32,5 +32,5 @@ uv sync
 uv add <package-name>
 ```
 
-## 🔒 Security
+## Security
 All database sets (`*.db`) and `.env` files are fully excluded from version control via `.gitignore`.
