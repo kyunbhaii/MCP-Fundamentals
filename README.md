@@ -34,3 +34,6 @@ uv add <package-name>
 
 ## Security
 All database sets (`*.db`) and `.env` files are fully excluded from version control via `.gitignore`.
+
+## Acknowledgements
+I have learned MCP through the CampusX MCP course. Special thanks to Nitish Sir! The code in this repository is heavily referenced from [this Youtube course playlist](https://youtube.com/playlist?list=PLKnIA16_Rmva_oZ9F4ayUu9qcWgF7Fyc0&si=PpFLpNH_CZxEY25a).
