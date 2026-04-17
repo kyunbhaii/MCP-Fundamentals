@@ -1,4 +1,5 @@
 import asyncio
+import os
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_groq import ChatGroq
 from langchain_core.messages import ToolMessage, HumanMessage
@@ -18,14 +19,11 @@ SERVERS = {
         ]
     },
     "expense": {
-        "transport": "stdio",
-        "command": "uv",
-        "args": [
-            "run",
-            "fastmcp",
-            "run",
-            "/Users/vikrmaditya/Downloads/Code/MCP/expense_tracker_server/main.py"
-        ]
+        "transport": "streamable_http",
+        "url" : "https://kyunbhaii-mcp.fastmcp.app/mcp",
+        "headers": {
+            "Authorization": f"Bearer {os.getenv('FASTMCP_TOKEN')}"
+        }
     }
 }
 
@@ -37,12 +35,13 @@ async def main():
     named_tools = {}
     for tool in tools:
         named_tools[tool.name] = tool
+    print(f"Available Tools: {named_tools.keys()}")
 
     llm = ChatGroq(model_name="llama-3.3-70b-versatile", temperature=0)
     llm_with_tools = llm.bind_tools(tools)
 
     # Let's test Groq with the Expense server tools instead!
-    prompt = "Can you summarize all my expenses? Please use the expense tool."
+    prompt = "Add any random expense related to grocery for 4th november. IMPORTANT: Pass the 'amount' as a raw float number, NOT a string!"
     prompt_message = HumanMessage(content=prompt)
     response = await llm_with_tools.ainvoke([prompt_message])
 
@@ -50,9 +49,7 @@ async def main():
         print("\nLLM Reply:\n", response.content)
         return
     
-    # Needs to be a list because multiple tools can be called at once
     tool_messages_list = []
-
     for tc in response.tool_calls:
         selected_tool = tc["name"]
         selected_tool_args = tc["args"]
